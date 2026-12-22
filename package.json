@@ -1,0 +1,23 @@
+{
+  "name": "citeflow",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CiteFlow - Extensible Reference Verification & Citation Audit Workbench",
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"pnpm --filter @citeflow/server dev\" \"pnpm --filter @citeflow/web dev\"",
+    "dev:server": "pnpm --filter @citeflow/server dev",
+    "dev:web": "pnpm --filter @citeflow/web dev",
+    "build": "pnpm --filter @citeflow/core typecheck && pnpm --filter @citeflow/server typecheck && pnpm --filter @citeflow/web build",
+    "test": "pnpm -r test",
+    "build:pages": "pnpm --filter @citeflow/web build:pages",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "fixtures:replay": "tsx scripts/build-static-replay.ts",
+    "fixtures:benchmark": "tsx scripts/generate-benchmark.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

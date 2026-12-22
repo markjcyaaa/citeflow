@@ -1,0 +1,820 @@
+{
+  "generatedAt": "2026-12-22T11:17:36.383Z",
+  "responses": {
+    "lookupByDoi|crossref|10.1016/j.jbusres.2024.114966": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 319,
+      "fetchedAt": "2026-12-22T11:17:35.768Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1016/j.jbusres.2024.114966",
+          "authors": [
+            "Abebe, Michael A.",
+            "Acharya, Keshab",
+            "Kroll, Mark J."
+          ],
+          "doi": "10.1016/j.jbusres.2024.114966",
+          "title": "It’s time to speak up! investor reaction to CEO sociopolitical activism",
+          "year": 2025,
+          "printYear": 2025,
+          "venue": "Journal of Business Research",
+          "url": "https://doi.org/10.1016/j.jbusres.2024.114966"
+        }
+      ]
+    },
+    "lookupByDoi|crossref|10.1016/j.jbusres.2024.114974": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 319,
+      "fetchedAt": "2026-12-22T11:17:25.694Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1016/j.jbusres.2024.114974",
+          "authors": [
+            "Rita Gonçalves, Ana",
+            "Costa Pinto, Diego",
+            "Gonzalez-Jimenez, Héctor",
+            "Dalmoro, Marlon",
+            "Mattila, Anna S."
+          ],
+          "doi": "10.1016/j.jbusres.2024.114974",
+          "title": "Me, Myself, and My AI: How artificial intelligence classification failures threaten consumers’ self-expression",
+          "year": 2025,
+          "printYear": 2025,
+          "venue": "Journal of Business Research",
+          "url": "https://doi.org/10.1016/j.jbusres.2024.114974"
+        }
+      ]
+    },
+    "lookupByDoi|crossref|10.1016/j.jretconser.2021.102528": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 332,
+      "fetchedAt": "2026-12-22T11:17:22.663Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1016/j.jretconser.2021.102528",
+          "authors": [
+            "Chinchanachokchai, Sydney",
+            "Thontirawong, Pipat",
+            "Chinchanachokchai, Punjaporn"
+          ],
+          "doi": "10.1016/j.jretconser.2021.102528",
+          "title": "A tale of two recommender systems: The moderating role of consumer expertise on artificial intelligence based product recommendations",
+          "year": 2021,
+          "printYear": 2021,
+          "venue": "Journal of Retailing and Consumer Services",
+          "url": "https://doi.org/10.1016/j.jretconser.2021.102528"
+        }
+      ]
+    },
+    "lookupByDoi|crossref|10.1038/nature14539": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 1034,
+      "fetchedAt": "2026-12-22T11:17:26.733Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1038/nature14539",
+          "authors": [
+            "LeCun, Yann",
+            "Bengio, Yoshua",
+            "Hinton, Geoffrey"
+          ],
+          "doi": "10.1038/nature14539",
+          "title": "Deep learning",
+          "year": 2015,
+          "onlineYear": 2015,
+          "printYear": 2015,
+          "venue": "Nature",
+          "url": "https://doi.org/10.1038/nature14539"
+        }
+      ]
+    },
+    "lookupByDoi|crossref|10.1109/cvpr.2016.90": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 317,
+      "fetchedAt": "2026-12-22T11:17:30.953Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1109/cvpr.2016.90",
+          "authors": [
+            "He, Kaiming",
+            "Zhang, Xiangyu",
+            "Ren, Shaoqing",
+            "Sun, Jian"
+          ],
+          "doi": "10.1109/cvpr.2016.90",
+          "title": "Deep Residual Learning for Image Recognition",
+          "year": 2016,
+          "printYear": 2016,
+          "venue": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+          "url": "https://doi.org/10.1109/cvpr.2016.90"
+        }
+      ]
+    },
+    "lookupByDoi|crossref|10.1109/mc.2009.263": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 367,
+      "fetchedAt": "2026-12-22T11:17:33.007Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1109/mc.2009.263",
+          "authors": [
+            "Koren, Yehuda",
+            "Bell, Robert",
+            "Volinsky, Chris"
+          ],
+          "doi": "10.1109/mc.2009.263",
+          "title": "Matrix Factorization Techniques for Recommender Systems",
+          "year": 2009,
+          "printYear": 2009,
+          "venue": "Computer",
+          "url": "https://doi.org/10.1109/mc.2009.263"
+        }
+      ]
+    },
+    "lookupByDoi|crossref|10.1145/2043932.2043955": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 997,
+      "fetchedAt": "2026-12-22T11:17:28.756Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1145/2043932.2043955",
+          "authors": [
+            "Vargas, Saúl",
+            "Castells, Pablo"
+          ],
+          "doi": "10.1145/2043932.2043955",
+          "title": "Rank and relevance in novelty and diversity metrics for recommender systems",
+          "year": 2011,
+          "onlineYear": 2011,
+          "printYear": 2011,
+          "venue": "Proceedings of the fifth ACM conference on Recommender systems",
+          "url": "https://doi.org/10.1145/2043932.2043955"
+        }
+      ]
+    },
+    "lookupByDoi|crossref|10.1145/2939672.2939785": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 372,
+      "fetchedAt": "2026-12-22T11:17:27.759Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1145/2939672.2939785",
+          "authors": [
+            "Chen, Tianqi",
+            "Guestrin, Carlos"
+          ],
+          "doi": "10.1145/2939672.2939785",
+          "title": "XGBoost: A Scalable Tree Boosting System",
+          "year": 2016,
+          "onlineYear": 2016,
+          "printYear": 2016,
+          "venue": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+          "url": "https://doi.org/10.1145/2939672.2939785"
+        }
+      ]
+    },
+    "lookupByDoi|crossref|10.1287/mksc.2018.1144": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 2001,
+      "fetchedAt": "2026-12-22T11:17:19.799Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1287/mksc.2018.1144",
+          "authors": [
+            "Dzyabura, Daria",
+            "Hauser, John R."
+          ],
+          "doi": "10.1287/mksc.2018.1144",
+          "title": "Recommending Products When Consumers Learn Their Preference Weights",
+          "year": 2019,
+          "printYear": 2019,
+          "venue": "Marketing Science",
+          "url": "https://doi.org/10.1287/mksc.2018.1144"
+        }
+      ]
+    },
+    "lookupByDoi|crossref|10.1287/mksc.2024.1121": {
+      "providerId": "crossref",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 328,
+      "fetchedAt": "2026-12-22T11:17:20.674Z",
+      "candidates": [
+        {
+          "providerId": "crossref",
+          "externalId": "10.1287/mksc.2024.1121",
+          "authors": [
+            "Zheng, Shuang",
+            "Tong, Siliang (Jack)",
+            "Kwon, Hyeokkoo Eric",
+            "Burtch, Gordon",
+            "Li, Xianneng"
+          ],
+          "doi": "10.1287/mksc.2024.1121",
+          "title": "Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System",
+          "year": 2025,
+          "printYear": 2025,
+          "venue": "Marketing Science",
+          "url": "https://doi.org/10.1287/mksc.2024.1121"
+        }
+      ]
+    },
+    "lookupByDoi|openalex|10.1016/j.jbusres.2024.114966": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 926,
+      "fetchedAt": "2026-12-22T11:17:36.375Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W4402573050",
+          "authors": [
+            "Michael A. Abebe",
+            "Keshab Acharya",
+            "Mark J. Kroll"
+          ],
+          "doi": "10.1016/j.jbusres.2024.114966",
+          "title": "It’s time to speak up! investor reaction to CEO sociopolitical activism",
+          "year": 2024,
+          "venue": "Journal of Business Research",
+          "url": "https://doi.org/10.1016/j.jbusres.2024.114966"
+        }
+      ]
+    },
+    "lookupByDoi|openalex|10.1016/j.jretconser.2021.102528": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 973,
+      "fetchedAt": "2026-12-22T11:17:23.304Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W3151793918",
+          "authors": [
+            "Sydney Chinchanachokchai",
+            "Pipat Thontirawong",
+            "Punjaporn Chinchanachokchai"
+          ],
+          "doi": "10.1016/j.jretconser.2021.102528",
+          "title": "A tale of two recommender systems: The moderating role of consumer expertise on artificial intelligence based product recommendations",
+          "year": 2021,
+          "venue": "Journal of Retailing and Consumer Services",
+          "url": "https://doi.org/10.1016/j.jretconser.2021.102528"
+        }
+      ]
+    },
+    "lookupByDoi|openalex|10.1038/nature14539": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 592,
+      "fetchedAt": "2026-12-22T11:17:26.291Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2919115771",
+          "authors": [
+            "Yann LeCun",
+            "Yoshua Bengio",
+            "Geoffrey E. Hinton"
+          ],
+          "doi": "10.1038/nature14539",
+          "title": "Deep learning",
+          "year": 2015,
+          "venue": "Nature",
+          "url": "https://doi.org/10.1038/nature14539"
+        }
+      ]
+    },
+    "lookupByDoi|openalex|10.1109/cvpr.2016.90": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 723,
+      "fetchedAt": "2026-12-22T11:17:31.359Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2194775991",
+          "authors": [
+            "Kaiming He",
+            "Xiangyu Zhang",
+            "Shaoqing Ren",
+            "Jian Sun"
+          ],
+          "doi": "10.1109/cvpr.2016.90",
+          "title": "Deep Residual Learning for Image Recognition",
+          "year": 2016,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "url": "https://doi.org/10.1109/cvpr.2016.90"
+        }
+      ]
+    },
+    "lookupByDoi|openalex|10.1109/mc.2009.263": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 734,
+      "fetchedAt": "2026-12-22T11:17:33.374Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2054141820",
+          "authors": [
+            "Yehuda Koren",
+            "Robert T. Bell",
+            "Chris T. Volinsky"
+          ],
+          "doi": "10.1109/mc.2009.263",
+          "title": "Matrix Factorization Techniques for Recommender Systems",
+          "year": 2009,
+          "venue": "Computer",
+          "url": "https://doi.org/10.1109/mc.2009.263"
+        }
+      ]
+    },
+    "lookupByDoi|openalex|10.1145/2043932.2043955": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 578,
+      "fetchedAt": "2026-12-22T11:17:28.336Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2144807535",
+          "authors": [
+            "Saúl Vargas",
+            "Pablo Castells"
+          ],
+          "doi": "10.1145/2043932.2043955",
+          "title": "Rank and relevance in novelty and diversity metrics for recommender systems",
+          "year": 2011,
+          "venue": "ACM Conference on Recommender Systems (RecSys)",
+          "url": "https://doi.org/10.1145/2043932.2043955"
+        }
+      ]
+    },
+    "lookupByDoi|openalex|10.1145/2939672.2939785": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 686,
+      "fetchedAt": "2026-12-22T11:17:35.434Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2295598076",
+          "authors": [
+            "Tianqi Chen",
+            "Carlos Guestrin"
+          ],
+          "doi": "10.1145/2939672.2939785",
+          "title": "XGBoost: A Scalable Tree Boosting System",
+          "year": 2016,
+          "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+          "url": "https://doi.org/10.1145/2939672.2939785"
+        }
+      ]
+    },
+    "lookupByDoi|openalex|10.1287/mksc.2018.1144": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 1570,
+      "fetchedAt": "2026-12-22T11:17:19.368Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2945152270",
+          "authors": [
+            "Daria Dzyabura",
+            "John R. Hauser"
+          ],
+          "doi": "10.1287/mksc.2018.1144",
+          "title": "Recommending Products When Consumers Learn Their Preference Weights",
+          "year": 2019,
+          "venue": "Marketing Science",
+          "url": "https://doi.org/10.1287/mksc.2018.1144"
+        }
+      ]
+    },
+    "lookupByDoi|openalex|10.1287/mksc.2024.1121": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 934,
+      "fetchedAt": "2026-12-22T11:17:21.280Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W4408778342",
+          "authors": [
+            "Shuang Zheng",
+            "Siliang Tong",
+            "Hyeokkoo Eric Kwon",
+            "Gordon Burtch",
+            "Xianneng Li"
+          ],
+          "doi": "10.1287/mksc.2024.1121",
+          "title": "Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System",
+          "year": 2025,
+          "venue": "Marketing Science",
+          "url": "https://doi.org/10.1287/mksc.2024.1121"
+        }
+      ]
+    },
+    "searchByTitle|openalex|a tale of two recommender systems the moderating role of consumer expertise on artificial intelligence based product recommendations|5": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 1015,
+      "fetchedAt": "2026-12-22T11:17:24.320Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W3151793918",
+          "authors": [
+            "Sydney Chinchanachokchai",
+            "Pipat Thontirawong",
+            "Punjaporn Chinchanachokchai"
+          ],
+          "doi": "10.1016/j.jretconser.2021.102528",
+          "title": "A tale of two recommender systems: The moderating role of consumer expertise on artificial intelligence based product recommendations",
+          "year": 2021,
+          "venue": "Journal of Retailing and Consumer Services",
+          "url": "https://doi.org/10.1016/j.jretconser.2021.102528"
+        }
+      ]
+    },
+    "searchByTitle|openalex|deep learning|5": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 1067,
+      "fetchedAt": "2026-12-22T11:17:30.630Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2919115771",
+          "authors": [
+            "Yann LeCun",
+            "Yoshua Bengio",
+            "Geoffrey E. Hinton"
+          ],
+          "doi": "10.1038/nature14539",
+          "title": "Deep learning",
+          "year": 2015,
+          "venue": "Nature",
+          "url": "https://doi.org/10.1038/nature14539"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W2557283755",
+          "authors": [
+            "Ian J. Goodfellow",
+            "Yoshua Bengio",
+            "Aaron C. Courville"
+          ],
+          "title": "Deep Learning",
+          "year": 2016,
+          "venue": "The MIT Press eBooks",
+          "url": "https://openalex.org/W2557283755"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W4245888765",
+          "authors": [
+            "John D. Kelleher"
+          ],
+          "doi": "10.7551/mitpress/11171.001.0001",
+          "title": "Deep Learning",
+          "year": 2019,
+          "venue": "The MIT Press eBooks",
+          "url": "https://doi.org/10.7551/mitpress/11171.001.0001"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W4246020459",
+          "authors": [
+            "Nicole Rusk"
+          ],
+          "doi": "10.1038/nmeth.3707",
+          "title": "Deep learning",
+          "year": 2015,
+          "venue": "Nature Methods",
+          "url": "https://doi.org/10.1038/nmeth.3707"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W4249970585",
+          "authors": [
+            "Hao Xing",
+            "Guigang Zhang",
+            "Shang Ma"
+          ],
+          "doi": "10.1142/s1793351x16500045",
+          "title": "Deep Learning",
+          "year": 2016,
+          "venue": "International Journal of Semantic Computing",
+          "url": "https://doi.org/10.1142/s1793351x16500045"
+        }
+      ]
+    },
+    "searchByTitle|openalex|deep residual learning for image recognition|5": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 1274,
+      "fetchedAt": "2026-12-22T11:17:32.636Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2194775991",
+          "authors": [
+            "Kaiming He",
+            "Xiangyu Zhang",
+            "Shaoqing Ren",
+            "Jian Sun"
+          ],
+          "doi": "10.1109/cvpr.2016.90",
+          "title": "Deep Residual Learning for Image Recognition",
+          "year": 2016,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "url": "https://doi.org/10.1109/cvpr.2016.90"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W2949650786",
+          "authors": [
+            "Kaiming He",
+            "Xiangyu Zhang",
+            "Shaoqing Ren",
+            "Jian Sun"
+          ],
+          "doi": "10.48550/arxiv.1512.03385",
+          "title": "Deep Residual Learning for Image Recognition",
+          "year": 2015,
+          "venue": "arXiv",
+          "url": "https://doi.org/10.48550/arxiv.1512.03385"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W4295122555",
+          "authors": [
+            "Muhammad Shafiq",
+            "Zhaoquan Gu"
+          ],
+          "doi": "10.3390/app12188972",
+          "title": "Deep Residual Learning for Image Recognition: A Survey",
+          "year": 2022,
+          "venue": "Applied Sciences",
+          "url": "https://doi.org/10.3390/app12188972"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W2787323722",
+          "authors": [
+            "Xuelei Li",
+            "Liangkui Ding",
+            "Li Wang",
+            "Fang Cao"
+          ],
+          "doi": "10.1109/itnec.2017.8284852",
+          "title": "FPGA accelerates deep residual learning for image recognition",
+          "year": 2017,
+          "venue": "IEEE Information Technology, Networking, Electronic and Automation Control Conference (ITNEC)",
+          "url": "https://doi.org/10.1109/itnec.2017.8284852"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W3173977729",
+          "authors": [
+            "Franco Pestilli",
+            "Soichi Hayashi"
+          ],
+          "title": "Test Publication / Deep Residual Learning for Image Recognition",
+          "year": 2020,
+          "url": "https://openalex.org/W3173977729"
+        }
+      ]
+    },
+    "searchByTitle|openalex|frontiers recommending what to search sales volume and consumption diversity effects of a query recommender system|5": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 1047,
+      "fetchedAt": "2026-12-22T11:17:22.329Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W4408778342",
+          "authors": [
+            "Shuang Zheng",
+            "Siliang Tong",
+            "Hyeokkoo Eric Kwon",
+            "Gordon Burtch",
+            "Xianneng Li"
+          ],
+          "doi": "10.1287/mksc.2024.1121",
+          "title": "Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System",
+          "year": 2025,
+          "venue": "Marketing Science",
+          "url": "https://doi.org/10.1287/mksc.2024.1121"
+        }
+      ]
+    },
+    "searchByTitle|openalex|matrix factorization techniques for recommender systems|5": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 1349,
+      "fetchedAt": "2026-12-22T11:17:34.724Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2054141820",
+          "authors": [
+            "Yehuda Koren",
+            "Robert T. Bell",
+            "Chris T. Volinsky"
+          ],
+          "doi": "10.1109/mc.2009.263",
+          "title": "Matrix Factorization Techniques for Recommender Systems",
+          "year": 2009,
+          "venue": "Computer",
+          "url": "https://doi.org/10.1109/mc.2009.263"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W2792136200",
+          "authors": [
+            "Andreas Mavridis",
+            "Ανδρέας Μαυρίδης"
+          ],
+          "title": "Matrix factorization techniques for recommender systems",
+          "year": 2017,
+          "url": "https://openalex.org/W2792136200"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W1979148915",
+          "authors": [
+            "Jennifer Nguyen",
+            "Mu Zhu"
+          ],
+          "doi": "10.1002/sam.11184",
+          "title": "Content‐boosted matrix factorization techniques for recommender systems",
+          "year": 2013,
+          "venue": "Statistical Analysis and Data Mining The ASA Data Science Journal",
+          "url": "https://doi.org/10.1002/sam.11184"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W2582503872",
+          "authors": [
+            "Panagiotis Symeonidis",
+            "Andreas Zioupos"
+          ],
+          "doi": "10.1007/978-3-319-41357-0",
+          "title": "Matrix and Tensor Factorization Techniques for Recommender Systems",
+          "year": 2016,
+          "venue": "SpringerBriefs in computer science",
+          "url": "https://doi.org/10.1007/978-3-319-41357-0"
+        },
+        {
+          "providerId": "openalex",
+          "externalId": "W3217236539",
+          "authors": [
+            "Olurotimi Seton"
+          ],
+          "doi": "10.18297/etd/3661",
+          "title": "Multi-style explainable matrix factorization techniques for recommender systems",
+          "year": 2021,
+          "venue": "ThinkIR: The University of Louisville's Institutional Repository (University of Louisville)",
+          "url": "https://doi.org/10.18297/etd/3661"
+        }
+      ]
+    },
+    "searchByTitle|openalex|me myself and my ai how artificial intelligence classification failures threaten consumers self expression|5": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 1042,
+      "fetchedAt": "2026-12-22T11:17:25.374Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W4402628043",
+          "authors": [
+            "Ana Rita Gonçalves",
+            "Diego Costa Pinto",
+            "Héctor González‐Jiménez",
+            "Marlon Dalmoro",
+            "Anna S. Mattila"
+          ],
+          "doi": "10.1016/j.jbusres.2024.114974",
+          "title": "Me, Myself, and My AI: How artificial intelligence classification failures threaten consumers’ self-expression",
+          "year": 2024,
+          "venue": "Journal of Business Research",
+          "url": "https://doi.org/10.1016/j.jbusres.2024.114974"
+        }
+      ]
+    },
+    "searchByTitle|openalex|rank and relevance in novelty and diversity metrics for recommender systems|5": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 793,
+      "fetchedAt": "2026-12-22T11:17:29.550Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2144807535",
+          "authors": [
+            "Saúl Vargas",
+            "Pablo Castells"
+          ],
+          "doi": "10.1145/2043932.2043955",
+          "title": "Rank and relevance in novelty and diversity metrics for recommender systems",
+          "year": 2011,
+          "venue": "ACM Conference on Recommender Systems (RecSys)",
+          "url": "https://doi.org/10.1145/2043932.2043955"
+        }
+      ]
+    },
+    "searchByTitle|openalex|recommending products when consumers learn their preference weights|5": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 542,
+      "fetchedAt": "2026-12-22T11:17:20.344Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2945152270",
+          "authors": [
+            "Daria Dzyabura",
+            "John R. Hauser"
+          ],
+          "doi": "10.1287/mksc.2018.1144",
+          "title": "Recommending Products When Consumers Learn Their Preference Weights",
+          "year": 2019,
+          "venue": "Marketing Science",
+          "url": "https://doi.org/10.1287/mksc.2018.1144"
+        }
+      ]
+    },
+    "searchByTitle|openalex|xgboost a scalable tree boosting system|5": {
+      "providerId": "openalex",
+      "ok": true,
+      "status": "ok",
+      "latencyMs": 652,
+      "fetchedAt": "2026-12-22T11:17:27.387Z",
+      "candidates": [
+        {
+          "providerId": "openalex",
+          "externalId": "W2295598076",
+          "authors": [
+            "Tianqi Chen",
+            "Carlos Guestrin"
+          ],
+          "doi": "10.1145/2939672.2939785",
+          "title": "XGBoost: A Scalable Tree Boosting System",
+          "year": 2016,
+          "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+          "url": "https://doi.org/10.1145/2939672.2939785"
+        }
+      ]
+    }
+  }
+}

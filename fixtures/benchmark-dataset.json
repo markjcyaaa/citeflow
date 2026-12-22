@@ -1,0 +1,1225 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-12-22T11:35:34.219Z",
+  "source": "Crossref REST API ground truth (lookupByDoi) via the CiteFlow runtime",
+  "total": 30,
+  "entries": [
+    {
+      "id": "bench_01",
+      "rawText": "Dzyabura, D., & Hauser, J. R. (2019). Recommending Products When Consumers Learn Their Preference Weights. Marketing Science. https://doi.org/10.1287/mksc.2018.1144",
+      "fields": {
+        "doi": "10.1287/mksc.2018.1144",
+        "year": 2019,
+        "authors": [
+          "Dzyabura, D.",
+          "Hauser, J. R."
+        ],
+        "title": "Recommending Products When Consumers Learn Their Preference Weights",
+        "venue": "Marketing Science"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.1287/mksc.2018.1144",
+          "title": "Recommending Products When Consumers Learn Their Preference Weights",
+          "authors": [
+            "Dzyabura, D.",
+            "Hauser, J. R."
+          ],
+          "year": 2019,
+          "venue": "Marketing Science"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_02",
+      "rawText": "Zheng, S., Tong, S., Kwon, H. E., Burtch, G., & Li, X. (2025). Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System. Marketing Science. https://doi.org/10.1287/mksc.2024.1121",
+      "fields": {
+        "doi": "10.1287/mksc.2024.1121",
+        "year": 2025,
+        "authors": [
+          "Zheng, S.",
+          "Tong, S.",
+          "Kwon, H. E.",
+          "Burtch, G.",
+          "Li, X."
+        ],
+        "title": "Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System",
+        "venue": "Marketing Science"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.1287/mksc.2024.1121",
+          "title": "Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System",
+          "authors": [
+            "Zheng, S.",
+            "Tong, S.",
+            "Kwon, H. E.",
+            "Burtch, G.",
+            "Li, X."
+          ],
+          "year": 2025,
+          "venue": "Marketing Science"
+        },
+        "citation": {
+          "raw": "(Zheng et al., 2025)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_03",
+      "rawText": "Chinchanachokchai, S., Thontirawong, P., & Chinchanachokchai, P. (2021). A tale of two recommender systems: The moderating role of consumer expertise on artificial intelligence based product recommendations. Journal of Retailing and Consumer Services. https://doi.org/10.1016/j.jretconser.2021.102528",
+      "fields": {
+        "doi": "10.1016/j.jretconser.2021.102528",
+        "year": 2021,
+        "authors": [
+          "Chinchanachokchai, S.",
+          "Thontirawong, P.",
+          "Chinchanachokchai, P."
+        ],
+        "title": "A tale of two recommender systems: The moderating role of consumer expertise on artificial intelligence based product recommendations",
+        "venue": "Journal of Retailing and Consumer Services"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.1016/j.jretconser.2021.102528",
+          "title": "A tale of two recommender systems: The moderating role of consumer expertise on artificial intelligence based product recommendations",
+          "authors": [
+            "Chinchanachokchai, S.",
+            "Thontirawong, P.",
+            "Chinchanachokchai, P."
+          ],
+          "year": 2021,
+          "venue": "Journal of Retailing and Consumer Services"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_04",
+      "rawText": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature. https://doi.org/10.1038/nature14539",
+      "fields": {
+        "doi": "10.1038/nature14539",
+        "year": 2015,
+        "authors": [
+          "LeCun, Y.",
+          "Bengio, Y.",
+          "Hinton, G."
+        ],
+        "title": "Deep learning",
+        "venue": "Nature"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.1038/nature14539",
+          "title": "Deep learning",
+          "authors": [
+            "LeCun, Y.",
+            "Bengio, Y.",
+            "Hinton, G."
+          ],
+          "year": 2015,
+          "venue": "Nature"
+        },
+        "citation": {
+          "raw": "(LeCun et al., 2015)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_05",
+      "rawText": "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep Residual Learning for Image Recognition. 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). https://doi.org/10.1109/cvpr.2016.90",
+      "fields": {
+        "doi": "10.1109/cvpr.2016.90",
+        "year": 2016,
+        "authors": [
+          "He, K.",
+          "Zhang, X.",
+          "Ren, S.",
+          "Sun, J."
+        ],
+        "title": "Deep Residual Learning for Image Recognition",
+        "venue": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.1109/cvpr.2016.90",
+          "title": "Deep Residual Learning for Image Recognition",
+          "authors": [
+            "He, K.",
+            "Zhang, X.",
+            "Ren, S.",
+            "Sun, J."
+          ],
+          "year": 2016,
+          "venue": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_06",
+      "rawText": "Koren, Y., Bell, R., & Volinsky, C. (2009). Matrix Factorization Techniques for Recommender Systems. Computer. https://doi.org/10.1109/mc.2009.263",
+      "fields": {
+        "doi": "10.1109/mc.2009.263",
+        "year": 2009,
+        "authors": [
+          "Koren, Y.",
+          "Bell, R.",
+          "Volinsky, C."
+        ],
+        "title": "Matrix Factorization Techniques for Recommender Systems",
+        "venue": "Computer"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.1109/mc.2009.263",
+          "title": "Matrix Factorization Techniques for Recommender Systems",
+          "authors": [
+            "Koren, Y.",
+            "Bell, R.",
+            "Volinsky, C."
+          ],
+          "year": 2009,
+          "venue": "Computer"
+        },
+        "citation": {
+          "raw": "(Koren et al., 2009)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_07",
+      "rawText": "Landis, J. R., & Koch, G. G. (1977). The Measurement of Observer Agreement for Categorical Data. Biometrics. https://doi.org/10.2307/2529310",
+      "fields": {
+        "doi": "10.2307/2529310",
+        "year": 1977,
+        "authors": [
+          "Landis, J. R.",
+          "Koch, G. G."
+        ],
+        "title": "The Measurement of Observer Agreement for Categorical Data",
+        "venue": "Biometrics"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.2307/2529310",
+          "title": "The Measurement of Observer Agreement for Categorical Data",
+          "authors": [
+            "Landis, J. R.",
+            "Koch, G. G."
+          ],
+          "year": 1977,
+          "venue": "Biometrics"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_08",
+      "rawText": "Davis, F. D. (1989). Perceived Usefulness, Perceived Ease of Use, and User Acceptance of Information Technology. MIS Quarterly. https://doi.org/10.2307/249008",
+      "fields": {
+        "doi": "10.2307/249008",
+        "year": 1989,
+        "authors": [
+          "Davis, F. D."
+        ],
+        "title": "Perceived Usefulness, Perceived Ease of Use, and User Acceptance of Information Technology",
+        "venue": "MIS Quarterly"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.2307/249008",
+          "title": "Perceived Usefulness, Perceived Ease of Use, and User Acceptance of Information Technology",
+          "authors": [
+            "Davis, F. D."
+          ],
+          "year": 1989,
+          "venue": "MIS Quarterly"
+        },
+        "citation": {
+          "raw": "(Davis, 1989)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_09",
+      "rawText": "Preacher, K. J., & Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. Behavior Research Methods. https://doi.org/10.3758/brm.40.3.879",
+      "fields": {
+        "doi": "10.3758/brm.40.3.879",
+        "year": 2008,
+        "authors": [
+          "Preacher, K. J.",
+          "Hayes, A. F."
+        ],
+        "title": "Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models",
+        "venue": "Behavior Research Methods"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.3758/brm.40.3.879",
+          "title": "Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models",
+          "authors": [
+            "Preacher, K. J.",
+            "Hayes, A. F."
+          ],
+          "year": 2008,
+          "venue": "Behavior Research Methods"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_10",
+      "rawText": "Breiman, L. (2001). Random Forests. Machine Learning. https://doi.org/10.1023/a:1010933404324",
+      "fields": {
+        "doi": "10.1023/a:1010933404324",
+        "year": 2001,
+        "authors": [
+          "Breiman, L."
+        ],
+        "title": "Random Forests",
+        "venue": "Machine Learning"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "verified",
+        "mutation": "exact_metadata",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.1023/a:1010933404324",
+          "title": "Random Forests",
+          "authors": [
+            "Breiman, L."
+          ],
+          "year": 2001,
+          "venue": "Machine Learning"
+        },
+        "citation": {
+          "raw": "(Breiman, 2001)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_11",
+      "rawText": "Dzyabura, D., & Hauser, J. R. (2020). Recommending Products When Consumers Learn Their Preference Weights. Marketing Science. https://doi.org/10.1287/mksc.2018.1144",
+      "fields": {
+        "doi": "10.1287/mksc.2018.1144",
+        "year": 2020,
+        "authors": [
+          "Dzyabura, D.",
+          "Hauser, J. R."
+        ],
+        "title": "Recommending Products When Consumers Learn Their Preference Weights",
+        "venue": "Marketing Science"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "minor_diff",
+        "mutation": "year_off_by_one",
+        "expectedDiffFields": [
+          "year"
+        ],
+        "expectedFields": {
+          "doi": "10.1287/mksc.2018.1144",
+          "title": "Recommending Products When Consumers Learn Their Preference Weights",
+          "authors": [
+            "Dzyabura, D.",
+            "Hauser, J. R."
+          ],
+          "year": 2020,
+          "venue": "Marketing Science"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_12",
+      "rawText": "Zheng, S., Tong, S., Kwon, H. E., Burtch, G., & Li, X. (2025). Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System. marketing science. https://doi.org/10.1287/mksc.2024.1121",
+      "fields": {
+        "doi": "10.1287/mksc.2024.1121",
+        "year": 2025,
+        "authors": [
+          "Zheng, S.",
+          "Tong, S.",
+          "Kwon, H. E.",
+          "Burtch, G.",
+          "Li, X."
+        ],
+        "title": "Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System",
+        "venue": "marketing science"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "minor_diff",
+        "mutation": "venue_casing",
+        "expectedDiffFields": [
+          "venue"
+        ],
+        "expectedFields": {
+          "doi": "10.1287/mksc.2024.1121",
+          "title": "Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System",
+          "authors": [
+            "Zheng, S.",
+            "Tong, S.",
+            "Kwon, H. E.",
+            "Burtch, G.",
+            "Li, X."
+          ],
+          "year": 2025,
+          "venue": "marketing science"
+        },
+        "citation": {
+          "raw": "(Zheng et al., 2025)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_13",
+      "rawText": "LeCun, Y., Bengio, Y., Hinton, G., & Additional, A. (2015). Deep learning. Nature. https://doi.org/10.1038/nature14539",
+      "fields": {
+        "doi": "10.1038/nature14539",
+        "year": 2015,
+        "authors": [
+          "LeCun, Y.",
+          "Bengio, Y.",
+          "Hinton, G.",
+          "Additional, A."
+        ],
+        "title": "Deep learning",
+        "venue": "Nature"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "minor_diff",
+        "mutation": "author_count_diff",
+        "expectedDiffFields": [
+          "authors"
+        ],
+        "expectedFields": {
+          "doi": "10.1038/nature14539",
+          "title": "Deep learning",
+          "authors": [
+            "LeCun, Y.",
+            "Bengio, Y.",
+            "Hinton, G.",
+            "Additional, A."
+          ],
+          "year": 2015,
+          "venue": "Nature"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_14",
+      "rawText": "Devlin, J., Chang, M. W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies. https://doi.org/10.18653/v1/n19-1423",
+      "fields": {
+        "doi": "10.18653/v1/n19-1423",
+        "year": 2019,
+        "authors": [
+          "Devlin, J.",
+          "Chang, M. W.",
+          "Lee, K.",
+          "Toutanova, K."
+        ],
+        "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+        "venue": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "minor_diff",
+        "mutation": "venue_variant",
+        "expectedDiffFields": [
+          "venue"
+        ],
+        "expectedFields": {
+          "doi": "10.18653/v1/n19-1423",
+          "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "authors": [
+            "Devlin, J.",
+            "Chang, M. W.",
+            "Lee, K.",
+            "Toutanova, K."
+          ],
+          "year": 2019,
+          "venue": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies"
+        },
+        "citation": {
+          "raw": "(Devlin et al., 2019)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_15",
+      "rawText": "Koren, Y., Bell, R., & Volinsky, C. (2009). matrix factorization techniques for recommender systems. Computer. https://doi.org/10.1109/mc.2009.263",
+      "fields": {
+        "doi": "10.1109/mc.2009.263",
+        "year": 2009,
+        "authors": [
+          "Koren, Y.",
+          "Bell, R.",
+          "Volinsky, C."
+        ],
+        "title": "matrix factorization techniques for recommender systems",
+        "venue": "Computer"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "minor_diff",
+        "mutation": "title_casing",
+        "expectedDiffFields": [
+          "title"
+        ],
+        "expectedFields": {
+          "doi": "10.1109/mc.2009.263",
+          "title": "matrix factorization techniques for recommender systems",
+          "authors": [
+            "Koren, Y.",
+            "Bell, R.",
+            "Volinsky, C."
+          ],
+          "year": 2009,
+          "venue": "Computer"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_16",
+      "rawText": "Rita Gonçalves, A., Costa Pinto, D., Gonzalez-Jimenez, H., Dalmoro, M., & Mattila, A. S. (2025). Me, myself, and my AI: How artificial intelligence classification failures threaten consumers’ self-expression. Journal of Business Research.",
+      "fields": {
+        "year": 2025,
+        "authors": [
+          "Rita Gonçalves, A.",
+          "Costa Pinto, D.",
+          "Gonzalez-Jimenez, H.",
+          "Dalmoro, M.",
+          "Mattila, A. S."
+        ],
+        "title": "Me, myself, and my AI: How artificial intelligence classification failures threaten consumers’ self-expression",
+        "venue": "Journal of Business Research"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "minor_diff",
+        "mutation": "missing_doi_and_title_casing",
+        "expectedDiffFields": [
+          "doi",
+          "title"
+        ],
+        "expectedFields": {
+          "title": "Me, myself, and my AI: How artificial intelligence classification failures threaten consumers’ self-expression",
+          "authors": [
+            "Rita Gonçalves, A.",
+            "Costa Pinto, D.",
+            "Gonzalez-Jimenez, H.",
+            "Dalmoro, M.",
+            "Mattila, A. S."
+          ],
+          "year": 2025,
+          "venue": "Journal of Business Research"
+        },
+        "citation": {
+          "raw": "(Rita Gonçalves et al., 2025)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_17",
+      "rawText": "Podsakoff, P. M., MacKenzie, S. B., Lee, J. Y., & Podsakoff, N. P. (2003). Common method biases in behavioral research: A critical review of the literature and recommended remedies. Journal of Applied Psychology. https://doi.org/10.1037/0021-9010.88.5.879",
+      "fields": {
+        "doi": "10.1037/0021-9010.88.5.879",
+        "year": 2003,
+        "authors": [
+          "Podsakoff, P. M.",
+          "MacKenzie, S. B.",
+          "Lee, J. Y.",
+          "Podsakoff, N. P."
+        ],
+        "title": "Common method biases in behavioral research: A critical review of the literature and recommended remedies",
+        "venue": "Journal of Applied Psychology"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "minor_diff",
+        "mutation": "title_trailing_period",
+        "expectedDiffFields": [
+          "title"
+        ],
+        "expectedFields": {
+          "doi": "10.1037/0021-9010.88.5.879",
+          "title": "Common method biases in behavioral research: A critical review of the literature and recommended remedies.",
+          "authors": [
+            "Podsakoff, P. M.",
+            "MacKenzie, S. B.",
+            "Lee, J. Y.",
+            "Podsakoff, N. P."
+          ],
+          "year": 2003,
+          "venue": "Journal of Applied Psychology"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_18",
+      "rawText": "Dzyabura, D., & Hauser, J. R. (2019). Recommending Products When Consumers Learn Their Preference Weights. Marketing Science. https://doi.org/10.1109/mc.2009.263",
+      "fields": {
+        "doi": "10.1109/mc.2009.263",
+        "year": 2019,
+        "authors": [
+          "Dzyabura, D.",
+          "Hauser, J. R."
+        ],
+        "title": "Recommending Products When Consumers Learn Their Preference Weights",
+        "venue": "Marketing Science"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "conflict",
+        "mutation": "wrong_doi",
+        "expectedDiffFields": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "expectedFields": {
+          "doi": "10.1109/mc.2009.263",
+          "title": "Recommending Products When Consumers Learn Their Preference Weights",
+          "authors": [
+            "Dzyabura, D.",
+            "Hauser, J. R."
+          ],
+          "year": 2019,
+          "venue": "Marketing Science"
+        },
+        "citation": {
+          "raw": "(Dzyabura & Hauser, 2019)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_19",
+      "rawText": "Koren, Y., Bell, R., & Volinsky, C. (2009). Matrix Factorization Techniques for Recommender Systems. Computer. https://doi.org/10.2307/249008",
+      "fields": {
+        "doi": "10.2307/249008",
+        "year": 2009,
+        "authors": [
+          "Koren, Y.",
+          "Bell, R.",
+          "Volinsky, C."
+        ],
+        "title": "Matrix Factorization Techniques for Recommender Systems",
+        "venue": "Computer"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "conflict",
+        "mutation": "wrong_doi",
+        "expectedDiffFields": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "expectedFields": {
+          "doi": "10.2307/249008",
+          "title": "Matrix Factorization Techniques for Recommender Systems",
+          "authors": [
+            "Koren, Y.",
+            "Bell, R.",
+            "Volinsky, C."
+          ],
+          "year": 2009,
+          "venue": "Computer"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_20",
+      "rawText": "Landis, J. R., & Koch, G. G. (1977). The Measurement of Observer Agreement for Categorical Data. Biometrics. https://doi.org/10.3758/brm.40.3.879",
+      "fields": {
+        "doi": "10.3758/brm.40.3.879",
+        "year": 1977,
+        "authors": [
+          "Landis, J. R.",
+          "Koch, G. G."
+        ],
+        "title": "The Measurement of Observer Agreement for Categorical Data",
+        "venue": "Biometrics"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "conflict",
+        "mutation": "wrong_doi",
+        "expectedDiffFields": [
+          "doi",
+          "title",
+          "authors",
+          "year",
+          "venue"
+        ],
+        "expectedFields": {
+          "doi": "10.3758/brm.40.3.879",
+          "title": "The Measurement of Observer Agreement for Categorical Data",
+          "authors": [
+            "Landis, J. R.",
+            "Koch, G. G."
+          ],
+          "year": 1977,
+          "venue": "Biometrics"
+        },
+        "citation": {
+          "raw": "(Landis & Koch, 1977)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_21",
+      "rawText": "Zheng, S., Tong, S., Kwon, H. E., Burtch, G., & Li, X. (2028). Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System. Marketing Science. https://doi.org/10.1287/mksc.2024.1121",
+      "fields": {
+        "doi": "10.1287/mksc.2024.1121",
+        "year": 2028,
+        "authors": [
+          "Zheng, S.",
+          "Tong, S.",
+          "Kwon, H. E.",
+          "Burtch, G.",
+          "Li, X."
+        ],
+        "title": "Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System",
+        "venue": "Marketing Science"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "conflict",
+        "mutation": "year_mismatch",
+        "expectedDiffFields": [
+          "year"
+        ],
+        "expectedFields": {
+          "doi": "10.1287/mksc.2024.1121",
+          "title": "Frontiers: Recommending What to Search: Sales Volume and Consumption Diversity Effects of a Query Recommender System",
+          "authors": [
+            "Zheng, S.",
+            "Tong, S.",
+            "Kwon, H. E.",
+            "Burtch, G.",
+            "Li, X."
+          ],
+          "year": 2028,
+          "venue": "Marketing Science"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_22",
+      "rawText": "Davis, F. D. (1985). Perceived Usefulness, Perceived Ease of Use, and User Acceptance of Information Technology. MIS Quarterly. https://doi.org/10.2307/249008",
+      "fields": {
+        "doi": "10.2307/249008",
+        "year": 1985,
+        "authors": [
+          "Davis, F. D."
+        ],
+        "title": "Perceived Usefulness, Perceived Ease of Use, and User Acceptance of Information Technology",
+        "venue": "MIS Quarterly"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "conflict",
+        "mutation": "year_mismatch",
+        "expectedDiffFields": [
+          "year"
+        ],
+        "expectedFields": {
+          "doi": "10.2307/249008",
+          "title": "Perceived Usefulness, Perceived Ease of Use, and User Acceptance of Information Technology",
+          "authors": [
+            "Davis, F. D."
+          ],
+          "year": 1985,
+          "venue": "MIS Quarterly"
+        },
+        "citation": {
+          "raw": "(Davis, 1985)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_23",
+      "rawText": "Fabricated, Z., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature. https://doi.org/10.1038/nature14539",
+      "fields": {
+        "doi": "10.1038/nature14539",
+        "year": 2015,
+        "authors": [
+          "Fabricated, Z.",
+          "Bengio, Y.",
+          "Hinton, G."
+        ],
+        "title": "Deep learning",
+        "venue": "Nature"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "conflict",
+        "mutation": "author_mismatch",
+        "expectedDiffFields": [
+          "authors"
+        ],
+        "expectedFields": {
+          "doi": "10.1038/nature14539",
+          "title": "Deep learning",
+          "authors": [
+            "Fabricated, Z.",
+            "Bengio, Y.",
+            "Hinton, G."
+          ],
+          "year": 2015,
+          "venue": "Nature"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_24",
+      "rawText": "Anonymous, A., Bell, R., & Volinsky, C. (2009). Matrix Factorization Techniques for Recommender Systems. Computer. https://doi.org/10.1109/mc.2009.263",
+      "fields": {
+        "doi": "10.1109/mc.2009.263",
+        "year": 2009,
+        "authors": [
+          "Anonymous, A.",
+          "Bell, R.",
+          "Volinsky, C."
+        ],
+        "title": "Matrix Factorization Techniques for Recommender Systems",
+        "venue": "Computer"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "conflict",
+        "mutation": "author_mismatch",
+        "expectedDiffFields": [
+          "authors"
+        ],
+        "expectedFields": {
+          "doi": "10.1109/mc.2009.263",
+          "title": "Matrix Factorization Techniques for Recommender Systems",
+          "authors": [
+            "Anonymous, A.",
+            "Bell, R.",
+            "Volinsky, C."
+          ],
+          "year": 2009,
+          "venue": "Computer"
+        },
+        "citation": {
+          "raw": "(Anonymous et al., 2009)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_25",
+      "rawText": "Davis, F. D. (1989). Deep Residual Learning for Image Recognition. MIS Quarterly. https://doi.org/10.2307/249008",
+      "fields": {
+        "doi": "10.2307/249008",
+        "year": 1989,
+        "authors": [
+          "Davis, F. D."
+        ],
+        "title": "Deep Residual Learning for Image Recognition",
+        "venue": "MIS Quarterly"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "conflict",
+        "mutation": "title_mismatch",
+        "expectedDiffFields": [
+          "title"
+        ],
+        "expectedFields": {
+          "doi": "10.2307/249008",
+          "title": "Deep Residual Learning for Image Recognition",
+          "authors": [
+            "Davis, F. D."
+          ],
+          "year": 1989,
+          "venue": "MIS Quarterly"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_26",
+      "rawText": "Nobody, A., & Ghost, B. (2024). Neural architectures for synthetic citation auditing. Journal of Fictional Studies. https://doi.org/10.99999/citeflow-unmatched-001",
+      "fields": {
+        "doi": "10.99999/citeflow-unmatched-001",
+        "year": 2024,
+        "authors": [
+          "Nobody, A.",
+          "Ghost, B."
+        ],
+        "title": "Neural architectures for synthetic citation auditing",
+        "venue": "Journal of Fictional Studies"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "unmatched",
+        "mutation": "fake_doi",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.99999/citeflow-unmatched-001",
+          "title": "Neural architectures for synthetic citation auditing",
+          "authors": [
+            "Nobody, A.",
+            "Ghost, B."
+          ],
+          "year": 2024,
+          "venue": "Journal of Fictional Studies"
+        },
+        "citation": {
+          "raw": "(Nobody & Ghost, 2024)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_27",
+      "rawText": "Phantom, C. (2023). A survey of imaginary reference verification pipelines. Annals of Unpublished Results. https://doi.org/10.99999/citeflow-unmatched-002",
+      "fields": {
+        "doi": "10.99999/citeflow-unmatched-002",
+        "year": 2023,
+        "authors": [
+          "Phantom, C."
+        ],
+        "title": "A survey of imaginary reference verification pipelines",
+        "venue": "Annals of Unpublished Results"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "unmatched",
+        "mutation": "fake_doi",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.99999/citeflow-unmatched-002",
+          "title": "A survey of imaginary reference verification pipelines",
+          "authors": [
+            "Phantom, C."
+          ],
+          "year": 2023,
+          "venue": "Annals of Unpublished Results"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_28",
+      "rawText": "Mirage, D., & Illusion, E. (2022). Deterministic hallucination detection in bibliographic databases. Transactions on Speculative Computing. https://doi.org/10.99999/citeflow-unmatched-003",
+      "fields": {
+        "doi": "10.99999/citeflow-unmatched-003",
+        "year": 2022,
+        "authors": [
+          "Mirage, D.",
+          "Illusion, E."
+        ],
+        "title": "Deterministic hallucination detection in bibliographic databases",
+        "venue": "Transactions on Speculative Computing"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "unmatched",
+        "mutation": "fake_doi",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "doi": "10.99999/citeflow-unmatched-003",
+          "title": "Deterministic hallucination detection in bibliographic databases",
+          "authors": [
+            "Mirage, D.",
+            "Illusion, E."
+          ],
+          "year": 2022,
+          "venue": "Transactions on Speculative Computing"
+        },
+        "citation": {
+          "raw": "(Mirage & Illusion, 2022)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_29",
+      "rawText": "Nobody, A. (2024). Quantum xylophone governance in synthetic archives. Journal of Fictional Studies.",
+      "fields": {
+        "year": 2024,
+        "authors": [
+          "Nobody, A."
+        ],
+        "title": "Quantum xylophone governance in synthetic archives",
+        "venue": "Journal of Fictional Studies"
+      },
+      "labels": {
+        "style": "numeric",
+        "verdict": "unmatched",
+        "mutation": "no_result_title",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "title": "Quantum xylophone governance in synthetic archives",
+          "authors": [
+            "Nobody, A."
+          ],
+          "year": 2024,
+          "venue": "Journal of Fictional Studies"
+        },
+        "citation": {
+          "raw": "[1]",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "[99]",
+          "expectStatus": "missing_bib"
+        }
+      }
+    },
+    {
+      "id": "bench_30",
+      "rawText": "Phantom, C. (2023). Unmapped hypergraph taxonomy of fictional research artifacts. Annals of Unpublished Results.",
+      "fields": {
+        "year": 2023,
+        "authors": [
+          "Phantom, C."
+        ],
+        "title": "Unmapped hypergraph taxonomy of fictional research artifacts",
+        "venue": "Annals of Unpublished Results"
+      },
+      "labels": {
+        "style": "author_year",
+        "verdict": "unmatched",
+        "mutation": "no_result_title",
+        "expectedDiffFields": [],
+        "expectedFields": {
+          "title": "Unmapped hypergraph taxonomy of fictional research artifacts",
+          "authors": [
+            "Phantom, C."
+          ],
+          "year": 2023,
+          "venue": "Annals of Unpublished Results"
+        },
+        "citation": {
+          "raw": "(Phantom, 2023)",
+          "expectStatus": "linked"
+        },
+        "negativeCitation": {
+          "raw": "(Nobody, 2099)",
+          "expectStatus": "missing_bib"
+        }
+      }
+    }
+  ]
+}
