@@ -125,7 +125,9 @@ pnpm build:pages
 # 产物：apps/web/dist-pages/index.html + assets/*（base 为相对路径 './'，可放在任意子路径）
 ```
 
-`fixtures/static-replay.json` 由 `scripts/build-static-replay.ts` 录制：对 3 个演示与两份样例 docx 的每条文献分别执行自动路由与标题重查（覆盖 Re-query 标题重查），按 core 的 `queryKey` 存储 provider 响应（去掉 `raw` 负载）。重新录制需联网并使用 `apps/server/.env` 中的密钥。
+**GitHub Pages 自动部署**：工作流 `.github/workflows/deploy-pages.yml` 在推送到 `main` 或手动 `workflow_dispatch` 时，于 Ubuntu runner 执行 `pnpm install --frozen-lockfile` 与 `pnpm build:pages`，再经 `actions/configure-pages` + `actions/upload-pages-artifact` + `actions/deploy-pages` 把 `apps/web/dist-pages` 发布到 https://markjcyaaa.github.io/citeflow/ 。仓库 Settings → Pages 的 Source 必须为 **GitHub Actions**；不要选 `main` 分支根目录——仓库根是 pnpm monorepo 源码，没有可发布的 `index.html`，静态回放包只能由 `pnpm build:pages` 生成在 `apps/web/dist-pages`。
+
+`fixtures/static-replay.json` 由 `scripts/build-static-replay.ts` 录制：对 3 个演示与两份样例 docx 的每条文献分别执行自动路由与标题重查（覆盖 Re-query 路径），按 core 的 `queryKey` 存储 provider 响应（去掉 `raw` 负载）。重新录制需联网并使用 `apps/server/.env` 中的密钥。
 
 `StaticReplayTransport` 的行为：命中的查询回放预录响应；未命中返回 `not_found`（判定为 Unmatched）；故障注入优先于回放，连续 5 次失败后熔断并返回 `circuit_open`。
 
