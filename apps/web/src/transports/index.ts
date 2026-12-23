@@ -1,20 +1,43 @@
 import { HttpLocalTransport } from './httpLocal';
+import { BrowserDirectTransport } from './browserDirect';
 import { StaticReplayTransport } from './staticReplay';
-import type { VerificationTransport } from './types';
+import type { TransportMode, VerificationTransport } from './types';
 
-export type TransportMode = 'local_http' | 'static_replay';
+let realSingleton: VerificationTransport | undefined;
+let replaySingleton: StaticReplayTransport | undefined;
+let replayActive = false;
 
-let singleton: VerificationTransport | undefined;
+/** Real transport configured for this build: local_http by default, browser_direct for Pages. */
+export function getTransportMode(): Exclude<TransportMode, 'static_replay'> {
+  return import.meta.env.VITE_TRANSPORT === 'browser_direct' ? 'browser_direct' : 'local_http';
+}
 
-export function getTransportMode(): TransportMode {
-  return import.meta.env.VITE_TRANSPORT === 'static' ? 'static_replay' : 'local_http';
+export function getRealTransport(): VerificationTransport {
+  if (!realSingleton) {
+    realSingleton =
+      getTransportMode() === 'browser_direct' ? new BrowserDirectTransport() : new HttpLocalTransport();
+  }
+  return realSingleton;
+}
+
+/** Activate or leave the example-only static replay mode. */
+export function setReplayMode(active: boolean): void {
+  if (active) {
+    if (!replaySingleton) replaySingleton = new StaticReplayTransport();
+    replayActive = true;
+    return;
+  }
+  replayActive = false;
+  replaySingleton = undefined;
+}
+
+export function isReplayMode(): boolean {
+  return replayActive;
 }
 
 export function getTransport(): VerificationTransport {
-  if (!singleton) {
-    singleton = getTransportMode() === 'static_replay' ? new StaticReplayTransport() : new HttpLocalTransport();
-  }
-  return singleton;
+  if (replayActive && replaySingleton) return replaySingleton;
+  return getRealTransport();
 }
 
-export type { VerificationTransport };
+export type { BatchProgressEvent, TransportMode, VerificationTransport, VerifySingleOptions } from './types';

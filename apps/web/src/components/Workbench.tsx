@@ -1,55 +1,88 @@
+import { useEffect } from 'react';
+import { X } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { useI18n } from '../i18n';
 import DiffPane from './DiffPane';
 import DocumentReader from './DocumentReader';
 import EntryList from './EntryList';
-import { Spinner } from './ui';
+import MobileDetail from './MobileDetail';
+import { cn } from './ui';
 
 export default function Workbench(): JSX.Element {
-  const busy = useAppStore((s) => s.busy);
-  const busyMessage = useAppStore((s) => s.busyMessage);
-  const recordCount = useAppStore((s) => Object.keys(s.records).length);
-  const entryCount = useAppStore((s) => s.entries.length);
+  const document = useAppStore((s) => s.document);
+  const verifying = useAppStore((s) => s.verifying);
+  const verifyProgress = useAppStore((s) => s.verifyProgress);
+  const cancelVerification = useAppStore((s) => s.cancelVerification);
+  const refreshHealth = useAppStore((s) => s.refreshHealth);
   const { t } = useI18n();
 
-  const busyText = busyMessage ? t(busyMessage.key, busyMessage.params) : '';
+  useEffect(() => {
+    void refreshHealth();
+  }, [refreshHealth]);
 
-  if (busy && recordCount === 0) {
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 bg-slate-100 px-4 text-center">
-        <Spinner className="h-7 w-7 text-indigo-600" />
-        <div className="text-sm font-semibold text-slate-700">{busyText || t('workbench.verifying')}</div>
-        <div className="text-xs text-slate-500">{t('workbench.verifyingSub')}</div>
-      </div>
+  const showReader =
+    !!document &&
+    document.inputMode !== 'bib_only' &&
+    document.inputMode !== 'single_query' &&
+    document.segments.some(
+      (seg) => seg.zone === 'body' || seg.zone === 'front_matter' || seg.zone === 'appendix',
     );
-  }
 
-  const progress = entryCount > 0 ? Math.min(100, Math.round((recordCount / entryCount) * 100)) : 0;
+  const progress =
+    verifyProgress.total > 0
+      ? Math.min(100, Math.round((verifyProgress.completed / verifyProgress.total) * 100))
+      : 0;
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col">
-      {busy && (
-        <div className="absolute inset-x-0 top-0 z-20 h-0.5 overflow-hidden bg-indigo-100">
-          <div className="h-full w-1/2 animate-pulse bg-indigo-600" />
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden lg:h-[calc(100vh-56px)] lg:flex-none lg:overflow-hidden">
+      {verifying && (
+        <div className="relative shrink-0 border-b border-hairline bg-surface">
+          <div className="absolute inset-x-0 top-0 h-0.5 bg-brand-tint">
+            <div className="h-full bg-brand transition-all" style={{ width: progress + '%' }} />
+          </div>
+          <div className="flex items-center justify-between gap-3 px-3 py-1.5 lg:px-4">
+            <span className="min-w-0 truncate font-mono text-xs font-medium tabular-nums text-ink-secondary">
+              {t('workbench.verifying', {
+                completed: verifyProgress.completed,
+                total: verifyProgress.total,
+              })}
+            </span>
+            <button
+              type="button"
+              onClick={cancelVerification}
+              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium text-ink-secondary transition hover:bg-canvas"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              {t('common.cancel')}
+            </button>
+          </div>
         </div>
       )}
-      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[290px_minmax(0,1fr)_440px] lg:overflow-hidden">
-        <EntryList />
-        <DocumentReader />
-        <DiffPane />
+
+      <div
+        className={cn(
+          'hidden min-h-0 flex-1 lg:grid',
+          showReader ? 'lg:grid-cols-[22%_36%_42%]' : 'lg:grid-cols-[32%_68%]',
+        )}
+      >
+        <div className="flex min-h-0 min-w-0 flex-col overflow-hidden border-r border-hairline bg-surface">
+          <EntryList variant="desktop" />
+        </div>
+        {showReader && (
+          <div className="flex min-h-0 min-w-0 flex-col overflow-hidden border-r border-hairline bg-surface">
+            <DocumentReader />
+          </div>
+        )}
+        <div className="flex min-h-0 min-w-0 flex-col overflow-hidden bg-surface">
+          <DiffPane />
+        </div>
       </div>
-      <div className="hidden h-7 shrink-0 items-center justify-between gap-3 border-t border-slate-200 bg-white px-4 text-[11px] text-slate-500 lg:flex">
-        <span className="min-w-0 truncate">
-          {t('workbench.progress', { done: recordCount, total: entryCount })}
-          {busy && busyText ? t('workbench.progressBusy', { busy: busyText }) : ''}
-        </span>
-        <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-          <span className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-200">
-            <span className="block h-full rounded-full bg-emerald-500 transition-all" style={{ width: progress + '%' }} />
-          </span>
-          {progress}%
-        </span>
+
+      <div className="flex min-h-0 flex-1 flex-col bg-surface lg:hidden">
+        <EntryList variant="mobile" />
       </div>
+
+      <MobileDetail />
     </div>
   );
 }

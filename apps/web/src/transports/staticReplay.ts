@@ -9,7 +9,8 @@ import type {
   VerificationRecord,
 } from '@citeflow/core';
 import replayData from '@fixtures/static-replay.json';
-import type { VerificationTransport } from './types';
+import type { BatchProgressEvent, VerificationTransport, VerifySingleOptions } from './types';
+import { abortableDelay, createAbortError } from './shared';
 
 interface ReplayFile {
   generatedAt: string;
@@ -17,15 +18,30 @@ interface ReplayFile {
 }
 
 const replay = replayData as unknown as ReplayFile;
-const REPLAY_PROVIDERS = ['crossref', 'openalex'];
 const FAILURE_THRESHOLD = 5;
+
+function deriveReplayProviderIds(responses: Record<string, ProviderResponse>): string[] {
+  const ids: string[] = [];
+  for (const key of Object.keys(responses)) {
+    const parts = key.split('|');
+    const id = parts.length >= 3 ? parts[1] : '';
+    if (id && !ids.includes(id)) ids.push(id);
+  }
+  return ids;
+}
 
 function emptyStats(): ProviderStats {
   return { requests: 0, success: 0, notFound: 0, errors: 0, totalLatencyMs: 0, avgLatencyMs: 0, lastLatencyMs: 0 };
 }
 
 function faultResponse(providerId: string, fault: FaultType): ProviderResponse {
-  const base = { providerId, ok: false, latencyMs: 0, fetchedAt: new Date().toISOString(), candidates: [] as ProviderResponse['candidates'] };
+  const base = {
+    providerId,
+    ok: false,
+    latencyMs: 0,
+    fetchedAt: new Date().toISOString(),
+    candidates: [] as ProviderResponse['candidates'],
+  };
   switch (fault) {
     case 'timeout':
       return { ...base, status: 'timeout', errorCode: 'SIMULATED_TIMEOUT', errorParams: { fault } };
@@ -41,18 +57,35 @@ function faultResponse(providerId: string, fault: FaultType): ProviderResponse {
 }
 
 /**
- * GitHub Pages static replay transport: deterministic verdicts computed by the same
- * pure Core engine from bundled, pre-recorded provider responses. Fault toggles are
- * simulated locally so the Monitor Drawer demo still works without a backend.
+ * Static replay transport activated only while an example scenario is loaded.
+ * Deterministic verdicts come from the same pure Core engine and bundled responses.
  */
 export class StaticReplayTransport implements VerificationTransport {
   mode = 'static_replay' as const;
-  private faults: Record<string, FaultType> = { crossref: 'none', openalex: 'none' };
-  private stats: Record<string, ProviderStats> = { crossref: emptyStats(), openalex: emptyStats() };
-  private consecutive: Record<string, number> = { crossref: 0, openalex: 0 };
+  private providerIds: string[];
+  private faults: Record<string, FaultType> = {};
+  private stats: Record<string, ProviderStats> = {};
+  private consecutive: Record<string, number> = {};
+
+  constructor(responses: Record<string, ProviderResponse> = replay.responses) {
+    this.providerIds = deriveReplayProviderIds(responses);
+    for (const id of this.providerIds) {
+      this.faults[id] = 'none';
+      this.stats[id] = emptyStats();
+      this.consecutive[id] = 0;
+    }
+  }
+
+  private ensureProvider(providerId: string): void {
+    if (!this.providerIds.includes(providerId)) this.providerIds.push(providerId);
+    if (!this.faults[providerId]) this.faults[providerId] = 'none';
+    if (!this.stats[providerId]) this.stats[providerId] = emptyStats();
+    if (this.consecutive[providerId] == null) this.consecutive[providerId] = 0;
+  }
 
   private async query(q: ProviderQuery): Promise<ProviderResponse> {
     const providerId = q.providerId;
+    this.ensureProvider(providerId);
     const stats = this.stats[providerId];
     const fault = this.faults[providerId] ?? 'none';
 
@@ -112,26 +145,49 @@ export class StaticReplayTransport implements VerificationTransport {
     return resp;
   }
 
-  async verifyBatch(entries: BibEntry[]): Promise<VerificationRecord[]> {
+  private async verifyOne(entry: BibEntry, signal?: AbortSignal, options?: VerifySingleOptions): Promise<VerificationRecord> {
+    if (signal?.aborted) throw createAbortError();
+    const { record } = await verifyEntryWith(entry, (q) => this.query(q), {
+      activeProviderIds: this.providerIds,
+      forceTitleSearch: options?.strategy === 'title',
+    });
+    if (signal?.aborted) throw createAbortError();
+    return record;
+  }
+
+  async verifyBatch(
+    entries: BibEntry[],
+    options?: { signal?: AbortSignal; onProgress?: (event: BatchProgressEvent) => void },
+  ): Promise<VerificationRecord[]> {
     const records: VerificationRecord[] = [];
     for (const entry of entries) {
-      const { record } = await verifyEntryWith(entry, (q) => this.query(q), { activeProviderIds: REPLAY_PROVIDERS });
+      if (options?.signal?.aborted) throw createAbortError();
+      const record = await this.verifyOne(entry, options?.signal);
       records.push(record);
+      options?.onProgress?.({
+        entryId: entry.id,
+        record,
+        completed: records.length,
+        total: entries.length,
+      });
+      if (options?.onProgress) {
+        await abortableDelay(60, options.signal);
+      }
     }
     return records;
   }
 
-  async verifySingle(entry: BibEntry, options?: { strategy?: 'auto' | 'title' }): Promise<VerificationRecord> {
-    const { record } = await verifyEntryWith(entry, (q) => this.query(q), {
-      activeProviderIds: REPLAY_PROVIDERS,
-      forceTitleSearch: options?.strategy === 'title',
-    });
-    return record;
+  async verifySingle(
+    entry: BibEntry,
+    signal?: AbortSignal,
+    options?: VerifySingleOptions,
+  ): Promise<VerificationRecord> {
+    return this.verifyOne(entry, signal, options);
   }
 
   async getProviderHealth(): Promise<Record<string, ProviderHealthSnapshot>> {
     const out: Record<string, ProviderHealthSnapshot> = {};
-    for (const providerId of REPLAY_PROVIDERS) {
+    for (const providerId of this.providerIds) {
       const fault = this.faults[providerId] ?? 'none';
       const consecutive = this.consecutive[providerId] ?? 0;
       const circuitOpen = fault !== 'none' && consecutive >= FAILURE_THRESHOLD;
@@ -157,6 +213,7 @@ export class StaticReplayTransport implements VerificationTransport {
   }
 
   async setFaultSimulation(providerId: string, fault: FaultType): Promise<void> {
+    this.ensureProvider(providerId);
     this.faults[providerId] = fault;
     if (fault === 'none') {
       this.consecutive[providerId] = 0;

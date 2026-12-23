@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build static replay bundle
+      - name: Build Pages bundle (browser_direct)
         run: pnpm build:pages
 
       - name: Configure Pages

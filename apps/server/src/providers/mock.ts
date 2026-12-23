@@ -1,7 +1,6 @@
+import { normalizeDoi, rankWorksByTitle, buildProviderResponse } from '@citeflow/core';
 import type { NormalizedWork } from '@citeflow/core';
-import { normalizeDoi, titleSimilarity } from '@citeflow/core';
 import type { HealthCheckResult, MetadataProvider, ProviderResponse, TitleQuery } from './types';
-import { buildProviderResponse } from './response';
 
 /** Deterministic offline provider used by tests and optional local demos. */
 export class MockProvider implements MetadataProvider {
@@ -24,13 +23,7 @@ export class MockProvider implements MetadataProvider {
 
   async searchByTitle(query: TitleQuery): Promise<ProviderResponse> {
     const started = Date.now();
-    const limit = query.limit ?? 5;
-    const ranked = this.works
-      .map((w) => ({ w, sim: titleSimilarity(query.title, w.title) }))
-      .filter((x) => x.sim >= 0.3)
-      .sort((a, b) => b.sim - a.sim)
-      .slice(0, limit)
-      .map((x) => x.w);
+    const ranked = rankWorksByTitle(query.title, this.works, query.limit ?? 5);
     return buildProviderResponse(this.id, 'ok', ranked, started);
   }
 

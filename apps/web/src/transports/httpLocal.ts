@@ -1,7 +1,8 @@
 import type { BibEntry, FaultType, ProviderHealthSnapshot, VerificationRecord } from '@citeflow/core';
 import type { I18nParams } from '../errors';
 import { CodedError } from '../errors';
-import type { VerificationTransport } from './types';
+import type { BatchProgressEvent, VerificationTransport, VerifySingleOptions } from './types';
+import { createAbortError, isAbortError } from './shared';
 
 interface ApiEnvelope<T> {
   ok: boolean;
@@ -35,20 +36,21 @@ function apiError(code: string, params?: I18nParams): CodedError {
 
 /**
  * Local full mode transport: calls apps/server /api/v1/* on 127.0.0.1.
- * Secrets stay on the server; the browser never sees OPENALEX_API_KEY.
- * Errors are thrown as CodedError so the UI can render them in the active language.
+ * Batch verification streams entry-by-entry through /verify/single with concurrency 1.
  */
 export class HttpLocalTransport implements VerificationTransport {
   mode = 'local_http' as const;
 
   private async request<T>(path: string, init?: RequestInit): Promise<T> {
+    if (init?.signal?.aborted) throw createAbortError();
     let res: Response;
     try {
       res = await fetch(API_BASE + path, {
         ...init,
         headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
       });
-    } catch {
+    } catch (err) {
+      if (init?.signal?.aborted || isAbortError(err)) throw createAbortError();
       throw new CodedError('errors.localServerUnreachable');
     }
     let json: ApiEnvelope<T>;
@@ -63,19 +65,34 @@ export class HttpLocalTransport implements VerificationTransport {
     return json.data as T;
   }
 
-  async verifyBatch(entries: BibEntry[], options?: { signal?: AbortSignal }): Promise<VerificationRecord[]> {
-    const taskId = 'task_' + Math.random().toString(36).slice(2, 10);
-    return this.request<VerificationRecord[]>('/verify/batch', {
-      method: 'POST',
-      body: JSON.stringify({ taskId, entries }),
-      signal: options?.signal,
-    });
+  async verifyBatch(
+    entries: BibEntry[],
+    options?: { signal?: AbortSignal; onProgress?: (event: BatchProgressEvent) => void },
+  ): Promise<VerificationRecord[]> {
+    const records: VerificationRecord[] = [];
+    for (const entry of entries) {
+      if (options?.signal?.aborted) throw createAbortError();
+      const record = await this.verifySingle(entry, options?.signal);
+      records.push(record);
+      options?.onProgress?.({
+        entryId: entry.id,
+        record,
+        completed: records.length,
+        total: entries.length,
+      });
+    }
+    return records;
   }
 
-  async verifySingle(entry: BibEntry, options?: { strategy?: 'auto' | 'title' }): Promise<VerificationRecord> {
+  async verifySingle(
+    entry: BibEntry,
+    signal?: AbortSignal,
+    options?: VerifySingleOptions,
+  ): Promise<VerificationRecord> {
     return this.request<VerificationRecord>('/verify/single', {
       method: 'POST',
       body: JSON.stringify({ entry, strategy: options?.strategy ?? 'auto' }),
+      signal,
     });
   }
 

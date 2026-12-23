@@ -1,38 +1,37 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
+import { FileUp, ClipboardPaste, Upload, Play } from 'lucide-react';
 import type { BibEntry } from '@citeflow/core';
-import { DEMO_FIXTURES, useAppStore } from '../store/useAppStore';
-import type { DemoFixture } from '../store/useAppStore';
+import { useAppStore } from '../store/useAppStore';
 import { useI18n } from '../i18n';
-import { demoDescription, demoName, inputModeLabel, styleLabel } from '../i18n/format';
-import { cn, IconFile, IconPlay, IconUpload, PanelCard, Spinner, ZoneBadge } from './ui';
+import { cn, PanelCard, Spinner, ZoneBadge } from './ui';
 
 const MAX_BYTES = 5 * 1024 * 1024;
-
-const DEMO_THEME: Record<string, { ring: string; badge: string; button: string }> = {
-  normal: { ring: 'hover:border-emerald-300', badge: 'bg-emerald-50 text-emerald-700', button: 'bg-emerald-600 hover:bg-emerald-700' },
-  conflict: { ring: 'hover:border-orange-300', badge: 'bg-orange-50 text-orange-700', button: 'bg-orange-600 hover:bg-orange-700' },
-  outage: { ring: 'hover:border-rose-300', badge: 'bg-rose-50 text-rose-700', button: 'bg-rose-600 hover:bg-rose-700' },
-};
 
 export default function ImportView(): JSX.Element {
   const stage = useAppStore((s) => s.stage);
   if (stage === 'preview') return <SplitPreview />;
-  return <ImportLanding />;
+  return <Home />;
 }
 
-function ImportLanding(): JSX.Element {
+function Home(): JSX.Element {
   const busy = useAppStore((s) => s.busy);
   const busyMessage = useAppStore((s) => s.busyMessage);
   const importBuffer = useAppStore((s) => s.importBuffer);
   const parsePasted = useAppStore((s) => s.parsePasted);
-  const loadDemo = useAppStore((s) => s.loadDemo);
   const setError = useAppStore((s) => s.setError);
   const { t } = useI18n();
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const [tab, setTab] = useState<'upload' | 'paste'>('upload');
   const [dragActive, setDragActive] = useState(false);
+  const [splitPaste, setSplitPaste] = useState(false);
+  const [single, setSingle] = useState('');
   const [body, setBody] = useState('');
   const [references, setReferences] = useState('');
+
+  const openFilePicker = (): void => {
+    fileRef.current?.click();
+  };
 
   const handleFile = async (file: File | undefined | null): Promise<void> => {
     if (!file) return;
@@ -64,147 +63,164 @@ function ImportLanding(): JSX.Element {
     e.target.value = '';
   };
 
-  return (
-    <div className="cf-scroll h-full overflow-y-auto">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
-        <div className="mb-8 max-w-3xl">
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-600/15">
-            {t('import.badge')}
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            {t('import.title')}
-          </h1>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            {t('import.subtitle')}
-          </p>
-        </div>
+  const canParse = splitPaste ? !!(body.trim() || references.trim()) : !!single.trim();
 
-        <div className="grid gap-5 lg:grid-cols-2">
-          <PanelCard className="flex min-w-0 flex-col p-5">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-slate-900">{t('import.importManuscript')}</h2>
-              <span className="shrink-0 whitespace-nowrap text-[11px] text-slate-400">{t('import.fileHint')}</span>
-            </div>
-            <div
-              role="button"
-              tabIndex={0}
-              onClick={() => fileRef.current && fileRef.current.click()}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') fileRef.current && fileRef.current.click();
-              }}
-              onDragOver={(e) => {
-                e.preventDefault();
-                setDragActive(true);
-              }}
-              onDragLeave={() => setDragActive(false)}
-              onDrop={onDrop}
+  return (
+    <div className="cf-scroll min-h-0 flex-1 overflow-y-auto">
+      <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col justify-center px-4 py-10 sm:px-6">
+        <h1 className="mb-8 text-center text-2xl font-semibold tracking-tight text-ink sm:text-[28px]">
+          {t('home.title')}
+        </h1>
+
+        <PanelCard className="p-2">
+          <div className="flex gap-1">
+            <button
+              type="button"
+              onClick={() => setTab('upload')}
               className={cn(
-                'flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition',
-                dragActive ? 'border-indigo-400 bg-indigo-50/70' : 'border-slate-200 bg-slate-50/60 hover:border-indigo-300 hover:bg-indigo-50/30',
+                'inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-sm font-medium transition',
+                tab === 'upload' ? 'bg-brand-tint text-brand' : 'text-ink-secondary hover:bg-canvas',
               )}
             >
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-indigo-600 shadow-sm ring-1 ring-slate-200">
-                <IconUpload />
-              </div>
-              <div className="text-sm font-semibold text-slate-800">{t('import.dropTitle')}</div>
-              <div className="mt-1 text-xs text-slate-500">{t('import.dropSubtitle')}</div>
-              <input ref={fileRef} type="file" accept=".docx,.txt,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="hidden" onChange={onPick} />
-            </div>
+              <FileUp className="h-4 w-4" aria-hidden="true" />
+              {t('home.uploadTab')}
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('paste')}
+              className={cn(
+                'inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl px-3 text-sm font-medium transition',
+                tab === 'paste' ? 'bg-brand-tint text-brand' : 'text-ink-secondary hover:bg-canvas',
+              )}
+            >
+              <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
+              {t('home.pasteTab')}
+            </button>
+          </div>
 
-            <div className="mt-5">
-              <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{t('import.demoTitle')}</div>
-              <div className="grid gap-2.5">
-                {DEMO_FIXTURES.map((demo: DemoFixture) => {
-                  const theme = DEMO_THEME[demo.id] ?? DEMO_THEME.normal;
-                  return (
-                    <button
-                      key={demo.id}
-                      type="button"
-                      disabled={busy}
-                      onClick={() => void loadDemo(demo.id)}
-                      className={cn(
-                        'group flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left transition hover:shadow-sm disabled:opacity-50',
-                        theme.ring,
-                      )}
-                    >
-                      <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold', theme.badge)}>
-                        {demoName(t, demo.id).slice(0, 2).toUpperCase()}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold text-slate-800">{demoName(t, demo.id)}</span>
-                        <span className="mt-0.5 block text-xs leading-5 text-slate-500">{demoDescription(t, demo.id)}</span>
-                      </span>
-                      <span className={cn('shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-white', theme.button)}>
-                        {t('import.run')}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </PanelCard>
-
-          <PanelCard className="flex min-w-0 flex-col p-5">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-slate-900">{t('import.pasteTitle')}</h2>
-              <span className="shrink-0 whitespace-nowrap text-[11px] text-slate-400">{t('import.pasteHint')}</span>
-            </div>
-            <div className="grid flex-1 gap-3 sm:grid-cols-2">
-              <label className="flex min-w-0 flex-col">
-                <span className="mb-1.5 text-xs font-semibold text-slate-600">{t('import.bodyLabel')}</span>
-                <textarea
-                  value={body}
-                  onChange={(e) => setBody(e.target.value)}
-                  placeholder={t('import.bodyPlaceholder')}
-                  className="cf-scroll min-h-[220px] flex-1 resize-none rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs leading-5 text-slate-800 outline-none focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100"
-                />
-              </label>
-              <label className="flex min-w-0 flex-col">
-                <span className="mb-1.5 text-xs font-semibold text-slate-600">{t('import.refListLabel')}</span>
-                <textarea
-                  value={references}
-                  onChange={(e) => setReferences(e.target.value)}
-                  placeholder={t('import.refListPlaceholder')}
-                  className="cf-scroll min-h-[220px] flex-1 resize-none rounded-xl border border-slate-200 bg-slate-50/50 p-3 font-mono text-[11px] leading-5 text-slate-800 outline-none focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100"
-                />
-              </label>
-            </div>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <div className="min-w-0 text-[11px] leading-4 text-slate-500">
-                {t('import.styleHint')}
-              </div>
-              <button
-                type="button"
-                disabled={busy || (!body.trim() && !references.trim())}
-                onClick={() => void parsePasted(body, references)}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+          <div className="p-3 sm:p-4">
+            {tab === 'upload' ? (
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={openFilePicker}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openFilePicker();
+                  }
+                }}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragActive(true);
+                }}
+                onDragLeave={() => setDragActive(false)}
+                onDrop={onDrop}
+                className={cn(
+                  'flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-12 text-center transition',
+                  dragActive
+                    ? 'border-brand bg-brand-tint'
+                    : 'border-hairline bg-canvas/60 hover:border-brand/40 hover:bg-brand-tint/40',
+                )}
               >
-                <IconFile />
-                {t('import.parsePasted')}
-              </button>
-            </div>
-          </PanelCard>
-        </div>
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-surface text-brand shadow-sm ring-1 ring-hairline">
+                  <Upload className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openFilePicker();
+                  }}
+                  className="inline-flex h-11 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white transition hover:bg-brand/90"
+                >
+                  {t('home.chooseFile')}
+                </button>
+                <div className="mt-3 text-sm text-ink-secondary">{t('home.dropzone')}</div>
+                <div className="mt-1.5 font-mono text-xs tabular-nums text-ink-muted">{t('home.formatTag')}</div>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept=".docx,.txt,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  className="hidden"
+                  onChange={onPick}
+                />
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 text-sm text-ink-secondary">
+                  <input
+                    type="checkbox"
+                    checked={splitPaste}
+                    onChange={(e) => setSplitPaste(e.target.checked)}
+                    className="h-4 w-4 accent-brand"
+                  />
+                  {t('home.splitToggle')}
+                </label>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-slate-500">
-          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{t('import.featureRate')}</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-sky-500" />{t('import.featureTimeout')}</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-orange-500" />{t('import.featureBreaker')}</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-violet-500" />{t('import.featureKeys')}</span>
-        </div>
+                {splitPaste ? (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="flex min-w-0 flex-col gap-1.5">
+                      <span className="text-xs font-medium text-ink-secondary">{t('home.bodyLabel')}</span>
+                      <textarea
+                        value={body}
+                        onChange={(e) => setBody(e.target.value)}
+                        placeholder={t('home.bodyPlaceholder')}
+                        rows={8}
+                        className="cf-scroll w-full min-w-0 resize-y rounded-xl border border-hairline bg-canvas/50 p-3 text-sm leading-6 text-ink outline-none placeholder:text-ink-muted focus:border-brand focus:bg-surface"
+                      />
+                    </label>
+                    <label className="flex min-w-0 flex-col gap-1.5">
+                      <span className="text-xs font-medium text-ink-secondary">{t('home.refsLabel')}</span>
+                      <textarea
+                        value={references}
+                        onChange={(e) => setReferences(e.target.value)}
+                        placeholder={t('home.refsPlaceholder')}
+                        rows={8}
+                        className="cf-scroll w-full min-w-0 resize-y rounded-xl border border-hairline bg-canvas/50 p-3 font-mono text-xs leading-6 text-ink outline-none placeholder:text-ink-muted focus:border-brand focus:bg-surface"
+                      />
+                    </label>
+                  </div>
+                ) : (
+                  <textarea
+                    value={single}
+                    onChange={(e) => setSingle(e.target.value)}
+                    placeholder={t('home.pastePlaceholder')}
+                    rows={10}
+                    className="cf-scroll w-full min-w-0 resize-y rounded-xl border border-hairline bg-canvas/50 p-3 text-sm leading-6 text-ink outline-none placeholder:text-ink-muted focus:border-brand focus:bg-surface"
+                  />
+                )}
+
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    disabled={busy || !canParse}
+                    onClick={() => {
+                      if (splitPaste) void parsePasted(body, references);
+                      else void parsePasted(single, '');
+                    }}
+                    className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand px-4 text-sm font-semibold text-white transition hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <Play className="h-4 w-4" aria-hidden="true" />
+                    {t('home.parse')}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </PanelCard>
       </div>
 
       {busy && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/25 backdrop-blur-[1px]">
-          <div className="flex max-w-md items-center gap-3 rounded-2xl bg-white px-5 py-4 text-sm font-semibold text-slate-700 shadow-2xl">
-            <Spinner className="shrink-0 text-indigo-600" />
-            <span className="min-w-0 break-words">{busyMessage ? t(busyMessage.key, busyMessage.params) : t('common.working')}</span>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/20 px-4">
+          <div className="flex max-w-md items-center gap-2.5 rounded-xl bg-surface px-4 py-3 text-sm font-medium text-ink shadow-xl">
+            <Spinner className="shrink-0 text-brand" />
+            <span className="min-w-0 truncate">
+              {busyMessage ? t(busyMessage.key, busyMessage.params) : t('common.working')}
+            </span>
           </div>
         </div>
       )}
-      <button type="button" className="sr-only" disabled={busy} onClick={() => void loadDemo('normal')}>
-        <IconPlay />
-      </button>
     </div>
   );
 }
@@ -212,168 +228,142 @@ function ImportLanding(): JSX.Element {
 function SplitPreview(): JSX.Element {
   const s = useAppStore();
   const { t } = useI18n();
+  const [showSplit, setShowSplit] = useState(false);
   const doc = s.document;
   if (!doc) return <div />;
+
   const segments = doc.segments;
   const firstRef = segments.find((seg) => seg.zone === 'references');
-  const counts = {
-    front: segments.filter((x) => x.zone === 'front_matter').length,
-    body: segments.filter((x) => x.zone === 'body').length,
-    refs: segments.filter((x) => x.zone === 'references').length,
-  };
-  const inlineLinks = s.links.filter((l) => l.inTextId);
-  const missingCount = inlineLinks.filter((l) => l.status === 'missing_bib' || l.status === 'invalid_ref').length;
-  const uncitedCount = s.links.filter((l) => l.status === 'uncited').length;
-  const tooMany = s.entries.length > 30;
+  const hasBody = segments.some((seg) => seg.zone === 'body' || seg.zone === 'front_matter' || seg.zone === 'appendix');
+  const skipSplit = doc.inputMode === 'bib_only' || doc.inputMode === 'single_query' || !hasBody;
+  const citationCount = s.inText.length;
+  const pendingConfirm = s.links.filter(
+    (l) =>
+      l.status === 'missing_bib' ||
+      l.status === 'invalid_ref' ||
+      l.status === 'ambiguous' ||
+      l.status === 'uncited',
+  ).length;
+  const entryCount = s.entries.length;
+  const tooMany = entryCount > 30;
+  const showLimitWarning = entryCount >= 25;
 
   return (
-    <div className="cf-scroll h-full overflow-y-auto">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div className="cf-scroll min-h-0 flex-1 overflow-y-auto">
+      <div className="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6">
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="flex min-w-0 items-center gap-2">
-              <h1 className="truncate text-lg font-bold text-slate-900">{t('preview.title')}</h1>
-              <span className="max-w-[220px] truncate rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">{doc.sourceName}</span>
+            <h1 className="truncate text-lg font-semibold text-ink">{doc.sourceName}</h1>
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums text-ink-secondary">
+              <span>{t('preview.summaryEntries', { count: entryCount })}</span>
+              <span>{t('preview.summaryCitations', { count: citationCount })}</span>
+              <span className={pendingConfirm > 0 ? 'font-medium text-conflict' : ''}>
+                {t('preview.summaryPending', { count: pendingConfirm })}
+              </span>
             </div>
-            <p className="mt-0.5 text-xs text-slate-500">
-              {t('preview.subtitle')}
-            </p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
+            {!skipSplit && (
+              <button
+                type="button"
+                onClick={() => setShowSplit((v) => !v)}
+                className="inline-flex h-11 items-center whitespace-nowrap rounded-lg border border-hairline bg-surface px-3 text-sm font-medium text-ink-secondary transition hover:bg-canvas sm:h-9"
+              >
+                {t('preview.adjustSplit')}
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => s.resetAll()}
-              className="whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
-            >
-              {t('common.back')}
-            </button>
-            <button
-              type="button"
-              disabled={s.busy || s.entries.length === 0 || tooMany}
+              disabled={s.busy || entryCount === 0 || tooMany}
               onClick={() => void s.runVerification()}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand px-3.5 text-sm font-semibold text-white transition hover:bg-brand/90 disabled:cursor-not-allowed disabled:opacity-40 sm:h-9"
             >
-              {s.busy ? <Spinner /> : <IconPlay />}
+              {s.busy ? <Spinner /> : <Play className="h-4 w-4" aria-hidden="true" />}
               {t('preview.startVerification')}
             </button>
           </div>
         </div>
 
-        {tooMany && (
-          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-            {t('preview.tooMany', { count: s.entries.length, max: 30, excess: s.entries.length - 30 })}
+        {showLimitWarning && (
+          <div
+            className={cn(
+              'mb-4 rounded-xl border px-3 py-2 text-sm',
+              tooMany ? 'border-error/20 bg-error-bg text-error' : 'border-conflict/20 bg-conflict-bg text-conflict',
+            )}
+          >
+            {tooMany
+              ? t('preview.tooMany', { count: entryCount, max: 30 })
+              : t('preview.tooManyNear', { count: entryCount, max: 30 })}
           </div>
         )}
 
-        <div className="mb-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-6">
-          <StatChip label={t('stats.inputMode')} value={inputModeLabel(t, doc.inputMode)} />
-          <StatChip label={t('stats.citationStyle')} value={styleLabel(t, s.styleId)} sub={t('stats.confidence', { value: Math.round(s.styleConfidence * 100) })} />
-          <StatChip
-            label={t('stats.segments')}
-            value={String(segments.length)}
-            sub={t('stats.segmentBreakdown', { front: counts.front, body: counts.body, refs: counts.refs })}
-          />
-          <StatChip
-            label={t('stats.entries')}
-            value={String(s.entries.length)}
-            sub={s.entries.length > 30 ? t('stats.overLimit') : t('stats.max30')}
-            accent={s.entries.length > 0 && !tooMany ? 'emerald' : tooMany ? 'rose' : 'slate'}
-          />
-          <StatChip label={t('stats.inTextCitations')} value={String(inlineLinks.length)} sub={t('stats.spansDetected', { count: s.inText.length })} />
-          <StatChip
-            label={t('stats.linkAudit')}
-            value={String(missingCount + uncitedCount)}
-            sub={t('stats.linkBreakdown', { missing: missingCount, uncited: uncitedCount })}
-            accent={missingCount > 0 ? 'amber' : 'slate'}
-          />
-        </div>
-
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-          <PanelCard className="flex min-w-0 flex-col overflow-hidden">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
-              <div className="min-w-0">
-                <h2 className="text-sm font-bold text-slate-900">{t('preview.splitTitle')}</h2>
-                <p className="text-[11px] text-slate-500">{t('preview.splitHint')}</p>
-              </div>
+        {showSplit && !skipSplit && (
+          <PanelCard className="mb-4 overflow-hidden">
+            <div className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-2.5">
+              <h2 className="text-sm font-semibold text-ink">{t('preview.splitTitle')}</h2>
               {s.referencesStartIndex != null ? (
                 <button
                   type="button"
                   onClick={() => s.adjustReferencesStart(undefined)}
-                  className="shrink-0 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50"
+                  className="shrink-0 whitespace-nowrap rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:bg-canvas"
                 >
                   {t('preview.autoDetect')}
                 </button>
-              ) : (
-                <span className="shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">{t('preview.autoSplit')}</span>
-              )}
+              ) : null}
             </div>
-            <div className="cf-scroll max-h-[560px] divide-y divide-slate-100 overflow-y-auto">
+            <div className="cf-scroll max-h-[320px] divide-y divide-hairline overflow-y-auto">
               {segments.map((seg) => {
                 const isFirstRef = firstRef && firstRef.index === seg.index;
                 return (
-                  <div key={seg.id} className={cn('flex gap-3 px-4 py-2.5', isFirstRef && 'border-l-4 border-l-amber-400 bg-amber-50/40')}>
-                    <div className="w-7 shrink-0 pt-0.5 text-right font-mono text-[11px] text-slate-400">{seg.index}</div>
+                  <div
+                    key={seg.id}
+                    className={cn('flex items-start gap-2.5 px-4 py-2', isFirstRef && 'border-l-2 border-l-brand bg-brand-tint/40')}
+                  >
+                    <div className="w-6 shrink-0 pt-0.5 text-right font-mono text-[11px] tabular-nums text-ink-muted">
+                      {seg.index}
+                    </div>
                     <div className="min-w-0 flex-1">
                       <div className="mb-1 flex flex-wrap items-center gap-1.5">
                         <ZoneBadge zone={seg.zone} heading={seg.meta && seg.meta.heading === true} />
-                        {isFirstRef && <span className="text-[10px] font-semibold text-amber-700">{t('preview.refsStart')}</span>}
+                        {isFirstRef && <span className="text-[10px] font-medium text-brand">{t('preview.refsStart')}</span>}
                       </div>
-                      <div className={cn('whitespace-pre-wrap break-words text-[12.5px] leading-5 text-slate-600', seg.zone === 'references' && 'font-mono text-[11.5px]')}>
-                        {seg.text.length > 320 ? seg.text.slice(0, 320) + ' ...' : seg.text}
+                      <div className="whitespace-pre-wrap break-words text-xs leading-5 text-ink-secondary">
+                        {seg.text.length > 280 ? seg.text.slice(0, 280) + '...' : seg.text}
                       </div>
                     </div>
-                    <div className="shrink-0">
-                      {!isFirstRef && (
-                        <button
-                          type="button"
-                          onClick={() => s.adjustReferencesStart(seg.index)}
-                          className="whitespace-nowrap rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500 hover:border-amber-300 hover:text-amber-700"
-                        >
-                          {t('preview.setRefsHere')}
-                        </button>
-                      )}
-                    </div>
+                    {!isFirstRef && (
+                      <button
+                        type="button"
+                        onClick={() => s.adjustReferencesStart(seg.index)}
+                        className="shrink-0 whitespace-nowrap rounded-md border border-hairline bg-surface px-2 py-1 text-[11px] font-medium text-ink-muted transition hover:border-brand/40 hover:text-brand"
+                      >
+                        {t('preview.setRefsHere')}
+                      </button>
+                    )}
                   </div>
                 );
               })}
             </div>
           </PanelCard>
+        )}
 
-          <PanelCard className="flex min-w-0 flex-col overflow-hidden">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
-              <div className="min-w-0">
-                <h2 className="text-sm font-bold text-slate-900">{t('preview.parsedTitle', { count: s.entries.length })}</h2>
-                <p className="text-[11px] text-slate-500">{t('preview.parsedHint')}</p>
+        <PanelCard className="overflow-hidden">
+          <div className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3">
+            <h2 className="text-sm font-semibold text-ink">{t('preview.entriesTitle')}</h2>
+            <span className="font-mono text-xs tabular-nums text-ink-muted">{entryCount}</span>
+          </div>
+          <div className="cf-scroll max-h-[calc(100vh-300px)] space-y-2.5 overflow-y-auto p-3 sm:p-4">
+            {s.entries.length === 0 && (
+              <div className="rounded-xl border border-dashed border-hairline bg-canvas/60 p-6 text-center text-sm text-ink-muted">
+                {t('preview.noEntries')}
               </div>
-            </div>
-            <div className="cf-scroll max-h-[560px] space-y-3 overflow-y-auto p-4">
-              {s.entries.length === 0 && (
-                <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-500">
-                  {t('preview.noEntries')}
-                </div>
-              )}
-              {s.entries.map((entry) => (
-                <EntryEditor key={entry.id} entry={entry} />
-              ))}
-            </div>
-          </PanelCard>
-        </div>
+            )}
+            {s.entries.map((entry) => (
+              <EntryEditor key={entry.id} entry={entry} />
+            ))}
+          </div>
+        </PanelCard>
       </div>
-    </div>
-  );
-}
-
-function StatChip({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: 'emerald' | 'amber' | 'rose' | 'slate' }): JSX.Element {
-  const dot =
-    accent === 'emerald' ? 'bg-emerald-500' : accent === 'amber' ? 'bg-amber-500' : accent === 'rose' ? 'bg-rose-500' : 'bg-slate-300';
-  return (
-    <div className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm">
-      <div className="flex items-center gap-1.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-        <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', dot)} />
-        <span className="truncate">{label}</span>
-      </div>
-      <div className="mt-1 truncate text-base font-bold text-slate-900">{value}</div>
-      {sub && <div className="truncate text-[11px] text-slate-500">{sub}</div>}
     </div>
   );
 }
@@ -384,24 +374,28 @@ function EntryEditor({ entry }: { entry: BibEntry }): JSX.Element {
   const removeEntry = useAppStore((st) => st.removeEntry);
   const { t } = useI18n();
   return (
-    <div className="min-w-0 rounded-xl border border-slate-200 bg-slate-50/40 p-3">
+    <div className="min-w-0 rounded-xl border border-hairline bg-canvas/40 p-3">
       <div className="mb-2 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="shrink-0 rounded-md bg-slate-900 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-white">
+          <span className="shrink-0 rounded-md bg-ink px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-white">
             {entry.explicitIndex != null ? '[' + entry.explicitIndex + ']' : entry.id}
           </span>
           {entry.fields.doi ? (
-            <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] text-emerald-700 ring-1 ring-inset ring-emerald-600/15">DOI</span>
+            <span className="shrink-0 rounded bg-verified-bg px-1.5 py-0.5 font-mono text-[10px] font-medium text-verified">
+              DOI
+            </span>
           ) : (
-            <span className="shrink-0 whitespace-nowrap rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 ring-1 ring-inset ring-amber-600/15">{t('entry.noDoi')}</span>
+            <span className="shrink-0 whitespace-nowrap rounded bg-conflict-bg px-1.5 py-0.5 text-[10px] font-medium text-conflict">
+              {t('preview.noDoi')}
+            </span>
           )}
         </div>
         <button
           type="button"
           onClick={() => removeEntry(entry.id)}
-          className="shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+          className="shrink-0 whitespace-nowrap rounded px-2 py-1 text-xs font-medium text-ink-muted transition hover:bg-error-bg hover:text-error"
         >
-          {t('entry.remove')}
+          {t('preview.remove')}
         </button>
       </div>
       <textarea
@@ -409,14 +403,14 @@ function EntryEditor({ entry }: { entry: BibEntry }): JSX.Element {
         onChange={(e) => updateEntryRaw(entry.id, e.target.value)}
         rows={2}
         spellCheck={false}
-        className="cf-scroll w-full resize-y rounded-lg border border-slate-200 bg-white p-2 font-mono text-[11.5px] leading-5 text-slate-700 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+        className="cf-scroll w-full min-w-0 resize-y rounded-lg border border-hairline bg-surface p-2 font-mono text-[11.5px] leading-5 text-ink-secondary outline-none focus:border-brand focus:ring-1 focus:ring-brand/20"
       />
-      <div className="mt-2 grid grid-cols-6 gap-1.5">
+      <div className="mt-2 grid grid-cols-4 gap-1.5">
         <input
           value={entry.fields.doi ?? ''}
           onChange={(e) => updateEntryFields(entry.id, { doi: e.target.value || undefined })}
           placeholder="10.xxxx/doi"
-          className="col-span-4 min-w-0 rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-[11px] text-slate-700 outline-none focus:border-indigo-400"
+          className="col-span-3 min-w-0 rounded-md border border-hairline bg-surface px-2 py-1.5 font-mono text-[11px] text-ink outline-none focus:border-brand"
         />
         <input
           value={entry.fields.year != null ? String(entry.fields.year) : ''}
@@ -424,19 +418,23 @@ function EntryEditor({ entry }: { entry: BibEntry }): JSX.Element {
             const v = e.target.value.replace(/[^0-9]/g, '');
             updateEntryFields(entry.id, { year: v ? Number(v) : undefined });
           }}
-          placeholder={t('entry.yearPlaceholder')}
-          className="col-span-2 min-w-0 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] text-slate-700 outline-none focus:border-indigo-400"
+          placeholder={t('preview.yearPlaceholder')}
+          className="col-span-1 min-w-0 rounded-md border border-hairline bg-surface px-2 py-1.5 font-mono text-[11px] tabular-nums text-ink outline-none focus:border-brand"
         />
         <input
           value={entry.fields.title ?? ''}
           onChange={(e) => updateEntryFields(entry.id, { title: e.target.value || undefined })}
-          placeholder={t('entry.titlePlaceholder')}
-          className="col-span-6 min-w-0 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] text-slate-700 outline-none focus:border-indigo-400"
+          placeholder={t('preview.titlePlaceholder')}
+          className="col-span-4 min-w-0 rounded-md border border-hairline bg-surface px-2 py-1.5 text-[11px] text-ink outline-none focus:border-brand"
         />
       </div>
-      <div className="mt-1.5 truncate text-[11px] text-slate-500">
-        {(entry.fields.authors && entry.fields.authors.length > 0 ? entry.fields.authors.join('; ') : t('entry.noAuthors'))}
-        {entry.fields.venue ? ' · ' + entry.fields.venue : ''}
+      <div className="mt-1.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-ink-muted">
+        <span className="min-w-0 truncate">
+          {entry.fields.authors && entry.fields.authors.length > 0
+            ? entry.fields.authors.join('; ')
+            : t('preview.noAuthors')}
+        </span>
+        {entry.fields.venue && <span className="min-w-0 truncate">{entry.fields.venue}</span>}
       </div>
     </div>
   );

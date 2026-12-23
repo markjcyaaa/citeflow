@@ -10,6 +10,7 @@ export * from './citation/numeric';
 export * from './citation/authorYear';
 export * from './citation/registry';
 export * from './engine/verifyEntry';
+export * from './providers';
 export * from './exporters/types';
 export * from './exporters/csv';
 export * from './exporters/json';

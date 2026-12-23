@@ -34,20 +34,12 @@ export function faultLabel(t: TranslateFn, fault: string): string {
   return tOr(t, 'fault.' + fault, fault);
 }
 
-export function inputModeLabel(t: TranslateFn, mode: string): string {
-  return tOr(t, 'inputMode.' + mode, mode);
-}
-
 export function styleLabel(t: TranslateFn, styleId: string): string {
   return tOr(t, 'style.' + styleId, styleId);
 }
 
 export function demoName(t: TranslateFn, id: string): string {
   return tOr(t, 'demos.' + id + '.name', id);
-}
-
-export function demoDescription(t: TranslateFn, id: string): string {
-  return tOr(t, 'demos.' + id + '.desc', '');
 }
 
 export function linkNoteText(t: TranslateFn, link: CitationLink): string {
@@ -69,11 +61,7 @@ export function recordNoteText(t: TranslateFn, record: VerificationRecord): stri
   if (code === 'major_diff') {
     const fields = record.diffs
       .filter((d) => d.severity === 'major')
-      .map(
-        (d) =>
-          fieldLabel(t, d.field) +
-          (d.reasonCode ? ' (' + diffReasonLabel(t, d.reasonCode) + ')' : ''),
-      )
+      .map((d) => fieldLabel(t, d.field) + (d.reasonCode ? ' (' + diffReasonLabel(t, d.reasonCode) + ')' : ''))
       .join('; ');
     return t('note.major_diff', { fields });
   }

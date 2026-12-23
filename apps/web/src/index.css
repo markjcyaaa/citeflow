@@ -9,7 +9,8 @@ body,
 }
 
 body {
-  @apply bg-slate-100 text-slate-800 antialiased;
+  @apply bg-canvas font-sans text-ink antialiased;
+  overflow-x: hidden;
 }
 
 /* Slim scrollbars for workbench panes */
@@ -18,7 +19,7 @@ body {
   height: 8px;
 }
 .cf-scroll::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
+  background: rgba(148, 163, 184, 0.45);
   border-radius: 999px;
 }
 .cf-scroll::-webkit-scrollbar-track {
